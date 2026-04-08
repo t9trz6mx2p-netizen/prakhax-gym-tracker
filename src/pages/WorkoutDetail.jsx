@@ -2,7 +2,7 @@ import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, Dumbbell, ArrowLeft, TrendingUp } from "lucide-react";
+import { Clock, Dumbbell, ArrowLeft, TrendingUp } from "lucide-react";
 import { getWorkoutById } from "@/lib/store";
 
 const WorkoutDetail = () => {
