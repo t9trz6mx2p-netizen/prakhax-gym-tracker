@@ -17,8 +17,8 @@ const Workouts = () => {
         <div className="p-3 rounded-full bg-primary/10 text-primary mb-2">
           <History className="w-8 h-8" />
         </div>
-        <h1 className="text-4xl font-black text-primary">Chronicles of Strength</h1>
-        <p className="text-muted-foreground italic">A record of your glorious achievements.</p>
+        <h1 className="text-4xl font-black text-primary">Workout History</h1>
+        <p className="text-muted-foreground italic">A comprehensive log of your training sessions.</p>
       </div>
 
       <div className="grid gap-6">

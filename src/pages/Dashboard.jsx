@@ -16,17 +16,19 @@ const Dashboard = () => {
     <div className="space-y-10 animate-in fade-in duration-700 text-center">
       <div className="flex flex-col items-center space-y-4">
         <div className="p-3 rounded-full bg-accent/10 text-accent">
-          <Award className="w-10 h-10" />
+          <TrendingUp className="w-10 h-10" />
         </div>
-        <div>
-          <h1 className="text-4xl font-black tracking-tight text-primary">Welcome back, Your Majesty!</h1>
-          <p className="text-muted-foreground text-lg italic">Your kingdom of strength awaits your command.</p>
+        <div className="space-y-1">
+          <h1 className="text-4xl font-black tracking-tight text-primary">Welcome Back</h1>
+          <p className="text-muted-foreground text-lg italic">Track your progress and reach your fitness goals.</p>
         </div>
-        <Button asChild className="rounded-full px-8 py-6 text-lg shadow-xl hover:scale-105 transition-transform bg-accent text-accent-foreground hover:bg-accent/90">
-          <Link to="/workouts">
-            <Plus className="mr-2 h-5 w-5" /> Begin New Session
-          </Link>
-        </Button>
+        <div className="w-full max-w-xs px-4">
+          <Button asChild className="w-full rounded-full py-6 text-lg shadow-xl hover:scale-105 transition-transform bg-accent text-accent-foreground hover:bg-accent/90 whitespace-nowrap">
+            <Link to="/workouts">
+              <Plus className="mr-2 h-5 w-5 shrink-0" /> Start New Workout
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -38,7 +40,7 @@ const Dashboard = () => {
             </CardHeader>
             <CardContent className="flex flex-col items-center">
               <div className="text-3xl font-black text-primary">{stat.value}</div>
-              <p className="text-xs text-accent font-medium mt-1">+12% from last month</p>
+              <p className="text-xs text-accent font-medium mt-1">+12% this month</p>
             </CardContent>
           </Card>
         ))}
@@ -47,7 +49,7 @@ const Dashboard = () => {
       <div className="grid gap-8 md:grid-cols-2">
         <Card className="border-2 border-accent/20 shadow-xl overflow-hidden">
           <CardHeader className="bg-primary/5 border-b border-accent/10">
-            <CardTitle className="text-xl font-bold text-primary">Recent Conquests</CardTitle>
+            <CardTitle className="text-xl font-bold text-primary">Recent Activity</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 p-6">
             {[1, 2, 3].map((i) => (
@@ -56,10 +58,10 @@ const Dashboard = () => {
                   <Dumbbell className="w-6 h-6" />
                 </div>
                 <div className="text-center">
-                  <p className="font-bold text-lg">Push Day - Chest & Triceps</p>
+                  <p className="font-bold text-lg">Upper Body Session</p>
                   <p className="text-sm text-muted-foreground italic">Yesterday • 65 mins</p>
                 </div>
-                <Button variant="link" className="mt-2 text-accent font-bold">View Details</Button>
+                <Button variant="link" className="mt-2 text-accent font-bold">View Summary</Button>
               </div>
             ))}
           </CardContent>
@@ -67,7 +69,7 @@ const Dashboard = () => {
 
         <Card className="border-2 border-accent/20 shadow-xl overflow-hidden">
           <CardHeader className="bg-primary/5 border-b border-accent/10">
-            <CardTitle className="text-xl font-bold text-primary">Weekly Royal Goal</CardTitle>
+            <CardTitle className="text-xl font-bold text-primary">Weekly Progress</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col items-center justify-center py-10">
             <div className="relative w-40 h-40 flex items-center justify-center">
@@ -100,7 +102,7 @@ const Dashboard = () => {
               </div>
             </div>
             <p className="mt-6 text-base text-center text-muted-foreground italic max-w-[250px]">
-              "One more session to fulfill your destiny this week."
+              You are one session away from completing your weekly goal.
             </p>
           </CardContent>
         </Card>

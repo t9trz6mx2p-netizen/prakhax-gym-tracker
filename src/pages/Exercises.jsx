@@ -29,14 +29,14 @@ const Exercises = () => {
         <div className="p-3 rounded-full bg-accent/10 text-accent mb-2">
           <Dumbbell className="w-8 h-8" />
         </div>
-        <h1 className="text-4xl font-black text-primary">The Royal Armory</h1>
-        <p className="text-muted-foreground italic">Master the techniques of the elite.</p>
+        <h1 className="text-4xl font-black text-primary">Exercise Library</h1>
+        <p className="text-muted-foreground italic">Explore techniques and improve your performance.</p>
       </div>
 
       <div className="relative max-w-xl mx-auto">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-accent w-5 h-5" />
         <Input 
-          placeholder="Search the armory..." 
+          placeholder="Search exercises..." 
           className="pl-12 h-14 rounded-full border-2 border-accent/20 focus:border-accent shadow-lg text-lg text-center"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -62,7 +62,7 @@ const Exercises = () => {
                 </div>
               </div>
               <button className="flex items-center gap-2 text-accent font-bold hover:underline mt-2">
-                <Info className="w-4 h-4" /> Learn Form
+                <Info className="w-4 h-4" /> View Details
               </button>
             </CardContent>
           </Card>

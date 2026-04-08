@@ -20,13 +20,13 @@ const Stats = () => {
         <div className="p-3 rounded-full bg-primary/10 text-primary mb-2">
           <BarChart3 className="w-8 h-8" />
         </div>
-        <h1 className="text-4xl font-black text-primary">Royal Analytics</h1>
-        <p className="text-muted-foreground italic">Visualize your ascent to greatness.</p>
+        <h1 className="text-4xl font-black text-primary">Performance Analytics</h1>
+        <p className="text-muted-foreground italic">Monitor your progress with detailed data insights.</p>
       </div>
 
       <Card className="border-2 border-accent/20 shadow-2xl overflow-hidden bg-white dark:bg-slate-900">
         <CardHeader className="bg-primary/5 border-b border-accent/10">
-          <CardTitle className="text-2xl font-black text-primary">Weekly Volume Progress (kg)</CardTitle>
+          <CardTitle className="text-2xl font-black text-primary">Weekly Volume (kg)</CardTitle>
         </CardHeader>
         <CardContent className="h-[400px] w-full pt-8 px-4">
           <ResponsiveContainer width="100%" height="100%">
@@ -65,7 +65,7 @@ const Stats = () => {
       <div className="grid gap-8 md:grid-cols-2">
         <Card className="border-2 border-accent/10 shadow-xl bg-white dark:bg-slate-900">
           <CardHeader className="bg-primary/5 border-b border-accent/10">
-            <CardTitle className="text-xl font-black text-primary">Muscle Dominance</CardTitle>
+            <CardTitle className="text-xl font-black text-primary">Muscle Group Focus</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6 p-8">
             {[
@@ -92,7 +92,7 @@ const Stats = () => {
 
         <Card className="border-2 border-accent/10 shadow-xl bg-white dark:bg-slate-900">
           <CardHeader className="bg-primary/5 border-b border-accent/10">
-            <CardTitle className="text-xl font-black text-primary">Hall of Records</CardTitle>
+            <CardTitle className="text-xl font-black text-primary">Personal Records</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 p-8">
             {[
