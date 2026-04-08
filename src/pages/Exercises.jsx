@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -61,9 +62,12 @@ const Exercises = () => {
                   </Badge>
                 </div>
               </div>
-              <button className="flex items-center gap-2 text-accent font-bold hover:underline mt-2">
+              <Link 
+                to={`/exercises/${encodeURIComponent(ex.name)}`}
+                className="flex items-center gap-2 text-accent font-bold hover:underline mt-2"
+              >
                 <Info className="w-4 h-4" /> View Details
-              </button>
+              </Link>
             </CardContent>
           </Card>
         ))}

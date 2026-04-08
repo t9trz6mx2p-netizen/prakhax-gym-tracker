@@ -8,6 +8,7 @@ import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Workouts from "./pages/Workouts";
 import Exercises from "./pages/Exercises";
+import ExerciseDetail from "./pages/ExerciseDetail";
 import Stats from "./pages/Stats";
 import NewWorkout from "./pages/NewWorkout";
 import WorkoutDetail from "./pages/WorkoutDetail";
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="/workouts/new" element={<NewWorkout />} />
             <Route path="/workouts/:id" element={<WorkoutDetail />} />
             <Route path="/exercises" element={<Exercises />} />
+            <Route path="/exercises/:name" element={<ExerciseDetail />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
