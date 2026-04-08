@@ -1,7 +1,8 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Dumbbell, LayoutDashboard, History, BarChart3, User, Crown } from "lucide-react";
+import { Dumbbell, LayoutDashboard, History, BarChart3, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ModeToggle from "./ModeToggle";
 
 const Navbar = () => {
   const location = useLocation();
@@ -14,7 +15,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-t-2 border-accent/20 md:top-0 md:bottom-auto md:border-b-2 md:border-t-0 shadow-lg">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-t-2 border-accent/20 md:top-0 md:bottom-auto md:border-b-2 md:border-t-0 shadow-lg transition-colors duration-300">
       <div className="container flex items-center justify-between h-20 px-6 mx-auto">
         <div className="hidden md:flex items-center gap-3 font-black text-2xl text-primary tracking-tighter">
           <div className="p-2 rounded-lg bg-accent text-accent-foreground shadow-md">
@@ -45,10 +46,8 @@ const Navbar = () => {
           })}
         </div>
 
-        <div className="hidden md:block">
-          <button className="p-3 rounded-full bg-accent text-accent-foreground hover:scale-110 transition-transform shadow-lg">
-            <User className="w-5 h-5" />
-          </button>
+        <div className="hidden md:flex items-center gap-4">
+          <ModeToggle />
         </div>
       </div>
     </nav>
