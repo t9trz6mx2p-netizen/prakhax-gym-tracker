@@ -24,7 +24,8 @@ const NewWorkout = () => {
       id: Date.now().toString(),
       date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       volume: `${formData.volume}kg`,
-      duration: `${formData.duration}m`
+      duration: `${formData.duration}m`,
+      exercises: parseInt(formData.exercises)
     };
     saveWorkout(newWorkout);
     showSuccess("Workout saved successfully!");
@@ -96,11 +97,21 @@ const NewWorkout = () => {
               </div>
             </div>
             <div className="flex gap-4 pt-4">
-              <Button type="button" variant="outline" className="flex-1 rounded-full" onClick={() => navigate(-1)}>
-                <X className="w-4 h-4 mr-2" /> Cancel
+              <Button 
+                type="button" 
+                variant="outline" 
+                className="flex-1 rounded-full flex items-center justify-center gap-2 h-12" 
+                onClick={() => navigate(-1)}
+              >
+                <X className="w-4 h-4" /> 
+                <span className="leading-none">Cancel</span>
               </Button>
-              <Button type="submit" className="flex-1 rounded-full bg-accent text-accent-foreground hover:bg-accent/90">
-                <Save className="w-4 h-4 mr-2" /> Save Workout
+              <Button 
+                type="submit" 
+                className="flex-1 rounded-full bg-accent text-accent-foreground hover:bg-accent/90 flex items-center justify-center gap-2 h-12"
+              >
+                <Save className="w-4 h-4" /> 
+                <span className="leading-none">Save Workout</span>
               </Button>
             </div>
           </form>
