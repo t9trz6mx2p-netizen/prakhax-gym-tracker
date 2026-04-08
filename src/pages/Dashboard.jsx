@@ -14,18 +14,24 @@ const Dashboard = () => {
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700 text-center">
-      <div className="flex flex-col items-center space-y-4">
-        <div className="p-3 rounded-full bg-accent/10 text-accent">
-          <TrendingUp className="w-10 h-10" />
+      <div className="flex flex-col items-center space-y-6">
+        <div className="p-4 rounded-full bg-accent/10 text-accent shadow-inner">
+          <TrendingUp className="w-12 h-12" />
         </div>
-        <div className="space-y-1">
-          <h1 className="text-4xl font-black tracking-tight text-primary">Welcome Back</h1>
-          <p className="text-muted-foreground text-lg italic">Track your progress and reach your fitness goals.</p>
+        <div className="space-y-2">
+          <h1 className="text-4xl md:text-5xl font-black tracking-tight text-primary">Welcome Back</h1>
+          <p className="text-muted-foreground text-lg italic max-w-md mx-auto">
+            Track your progress and reach your fitness goals with precision.
+          </p>
         </div>
-        <div className="w-full max-w-xs px-4">
-          <Button asChild className="w-full rounded-full py-6 text-lg shadow-xl hover:scale-105 transition-transform bg-accent text-accent-foreground hover:bg-accent/90 whitespace-nowrap">
-            <Link to="/workouts">
-              <Plus className="mr-2 h-5 w-5 shrink-0" /> Start New Workout
+        <div className="w-full max-w-sm px-6">
+          <Button 
+            asChild 
+            className="w-full h-14 rounded-full text-lg font-bold shadow-2xl hover:scale-105 transition-all bg-accent text-accent-foreground hover:bg-accent/90 border-2 border-accent/20"
+          >
+            <Link to="/workouts" className="flex items-center justify-center gap-2">
+              <Plus className="h-6 w-6 shrink-0" /> 
+              <span>Start New Workout</span>
             </Link>
           </Button>
         </div>
@@ -33,75 +39,75 @@ const Dashboard = () => {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label} className="overflow-hidden border-2 border-accent/20 shadow-lg bg-white dark:bg-slate-900 hover:border-accent transition-colors">
+          <Card key={stat.label} className="overflow-hidden border-2 border-accent/20 shadow-lg bg-white dark:bg-slate-900 hover:border-accent transition-all hover:-translate-y-1">
             <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2">
               <stat.icon className={`h-6 w-6 ${stat.color}`} />
               <CardTitle className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{stat.label}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center">
               <div className="text-3xl font-black text-primary">{stat.value}</div>
-              <p className="text-xs text-accent font-medium mt-1">+12% this month</p>
+              <p className="text-xs text-accent font-bold mt-1">+12% this month</p>
             </CardContent>
           </Card>
         ))}
       </div>
 
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="border-2 border-accent/20 shadow-xl overflow-hidden">
-          <CardHeader className="bg-primary/5 border-b border-accent/10">
-            <CardTitle className="text-xl font-bold text-primary">Recent Activity</CardTitle>
+        <Card className="border-2 border-accent/20 shadow-xl overflow-hidden bg-white dark:bg-slate-900">
+          <CardHeader className="bg-primary/5 border-b-2 border-accent/10">
+            <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Recent Activity</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 p-6">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex flex-col items-center p-4 rounded-xl bg-secondary/50 border border-accent/10 hover:bg-secondary transition-colors">
-                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mb-3 shadow-md">
+              <div key={i} className="flex flex-col items-center p-5 rounded-2xl bg-secondary/40 border-2 border-accent/5 hover:border-accent/20 transition-all">
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mb-3 shadow-lg">
                   <Dumbbell className="w-6 h-6" />
                 </div>
                 <div className="text-center">
-                  <p className="font-bold text-lg">Upper Body Session</p>
-                  <p className="text-sm text-muted-foreground italic">Yesterday • 65 mins</p>
+                  <p className="font-black text-lg text-primary">Upper Body Session</p>
+                  <p className="text-sm text-muted-foreground font-medium italic">Yesterday • 65 mins</p>
                 </div>
-                <Button variant="link" className="mt-2 text-accent font-bold">View Summary</Button>
+                <Button variant="link" className="mt-2 text-accent font-black uppercase text-xs tracking-widest">View Summary</Button>
               </div>
             ))}
           </CardContent>
         </Card>
 
-        <Card className="border-2 border-accent/20 shadow-xl overflow-hidden">
-          <CardHeader className="bg-primary/5 border-b border-accent/10">
-            <CardTitle className="text-xl font-bold text-primary">Weekly Progress</CardTitle>
+        <Card className="border-2 border-accent/20 shadow-xl overflow-hidden bg-white dark:bg-slate-900">
+          <CardHeader className="bg-primary/5 border-b-2 border-accent/10">
+            <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Weekly Progress</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col items-center justify-center py-10">
-            <div className="relative w-40 h-40 flex items-center justify-center">
+          <CardContent className="flex flex-col items-center justify-center py-12">
+            <div className="relative w-44 h-44 flex items-center justify-center">
               <svg className="w-full h-full transform -rotate-90">
                 <circle
-                  cx="80"
-                  cy="80"
-                  r="70"
+                  cx="88"
+                  cy="88"
+                  r="78"
                   stroke="currentColor"
-                  strokeWidth="10"
+                  strokeWidth="12"
                   fill="transparent"
                   className="text-secondary"
                 />
                 <circle
-                  cx="80"
-                  cy="80"
-                  r="70"
+                  cx="88"
+                  cy="88"
+                  r="78"
                   stroke="currentColor"
-                  strokeWidth="10"
+                  strokeWidth="12"
                   fill="transparent"
-                  strokeDasharray={439.8}
-                  strokeDashoffset={439.8 * (1 - 0.75)}
+                  strokeDasharray={490}
+                  strokeDashoffset={490 * (1 - 0.75)}
                   className="text-accent transition-all duration-1000 ease-out"
                   strokeLinecap="round"
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-4xl font-black text-primary">3/4</span>
-                <span className="text-xs uppercase font-bold text-muted-foreground tracking-tighter">Workouts</span>
+                <span className="text-5xl font-black text-primary">3/4</span>
+                <span className="text-xs uppercase font-black text-muted-foreground tracking-widest mt-1">Workouts</span>
               </div>
             </div>
-            <p className="mt-6 text-base text-center text-muted-foreground italic max-w-[250px]">
+            <p className="mt-8 text-base text-center text-muted-foreground font-medium italic max-w-[260px]">
               You are one session away from completing your weekly goal.
             </p>
           </CardContent>
