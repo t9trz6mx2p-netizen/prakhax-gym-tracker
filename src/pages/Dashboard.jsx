@@ -3,10 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Plus, TrendingUp, Calendar, Award, Zap, Dumbbell } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getWorkouts } from "@/lib/store";
 
 const Dashboard = () => {
+  const workouts = getWorkouts();
+  const recentWorkouts = workouts.slice(0, 3);
+  
   const stats = [
-    { label: "Workouts", value: "12", icon: Calendar, color: "text-purple-600" },
+    { label: "Workouts", value: workouts.length.toString(), icon: Calendar, color: "text-purple-600" },
     { label: "Volume", value: "45.2k kg", icon: TrendingUp, color: "text-amber-600" },
     { label: "Streak", value: "5 days", icon: Zap, color: "text-purple-600" },
     { label: "PRs", value: "3", icon: Award, color: "text-amber-600" },
@@ -29,7 +33,7 @@ const Dashboard = () => {
             asChild 
             className="w-full h-14 rounded-full text-lg font-bold shadow-2xl hover:scale-105 transition-all bg-accent text-accent-foreground hover:bg-accent/90 border-2 border-accent/20"
           >
-            <Link to="/workouts" className="flex items-center justify-center gap-2">
+            <Link to="/workouts/new" className="flex items-center justify-center gap-2">
               <Plus className="h-6 w-6 shrink-0" /> 
               <span>Start New Workout</span>
             </Link>
@@ -58,16 +62,18 @@ const Dashboard = () => {
             <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Recent Activity</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 p-6">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="flex flex-col items-center p-5 rounded-2xl bg-secondary/40 border-2 border-accent/5 hover:border-accent/20 transition-all">
+            {recentWorkouts.map((workout) => (
+              <div key={workout.id} className="flex flex-col items-center p-5 rounded-2xl bg-secondary/40 border-2 border-accent/5 hover:border-accent/20 transition-all">
                 <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mb-3 shadow-lg">
                   <Dumbbell className="w-6 h-6" />
                 </div>
                 <div className="text-center">
-                  <p className="font-black text-lg text-primary">Upper Body Session</p>
-                  <p className="text-sm text-muted-foreground font-medium italic">Yesterday • 65 mins</p>
+                  <p className="font-black text-lg text-primary">{workout.title}</p>
+                  <p className="text-sm text-muted-foreground font-medium italic">{workout.date} • {workout.duration}</p>
                 </div>
-                <Button variant="link" className="mt-2 text-accent font-black uppercase text-xs tracking-widest">View Summary</Button>
+                <Button asChild variant="link" className="mt-2 text-accent font-black uppercase text-xs tracking-widest">
+                  <Link to={`/workouts/${workout.id}`}>View Summary</Link>
+                </Button>
               </div>
             ))}
           </CardContent>

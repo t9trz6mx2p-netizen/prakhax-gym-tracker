@@ -9,6 +9,8 @@ import Dashboard from "./pages/Dashboard";
 import Workouts from "./pages/Workouts";
 import Exercises from "./pages/Exercises";
 import Stats from "./pages/Stats";
+import NewWorkout from "./pages/NewWorkout";
+import WorkoutDetail from "./pages/WorkoutDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +25,8 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/workouts" element={<Workouts />} />
+            <Route path="/workouts/new" element={<NewWorkout />} />
+            <Route path="/workouts/:id" element={<WorkoutDetail />} />
             <Route path="/exercises" element={<Exercises />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="*" element={<NotFound />} />
