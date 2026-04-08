@@ -6,99 +6,101 @@ import { Link } from "react-router-dom";
 
 const Dashboard = () => {
   const stats = [
-    { label: "Workouts", value: "12", icon: Calendar, color: "text-blue-500" },
-    { label: "Volume", value: "45.2k kg", icon: TrendingUp, color: "text-green-500" },
-    { label: "Streak", value: "5 days", icon: Zap, color: "text-orange-500" },
-    { label: "PRs", value: "3", icon: Award, color: "text-purple-500" },
+    { label: "Workouts", value: "12", icon: Calendar, color: "text-purple-600" },
+    { label: "Volume", value: "45.2k kg", icon: TrendingUp, color: "text-amber-600" },
+    { label: "Streak", value: "5 days", icon: Zap, color: "text-purple-600" },
+    { label: "PRs", value: "3", icon: Award, color: "text-amber-600" },
   ];
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Welcome back, Champ!</h1>
-          <p className="text-muted-foreground">Here's your progress for this week.</p>
+    <div className="space-y-10 animate-in fade-in duration-700 text-center">
+      <div className="flex flex-col items-center space-y-4">
+        <div className="p-3 rounded-full bg-accent/10 text-accent">
+          <Award className="w-10 h-10" />
         </div>
-        <Button asChild className="rounded-full shadow-lg hover:scale-105 transition-transform">
+        <div>
+          <h1 className="text-4xl font-black tracking-tight text-primary">Welcome back, Your Majesty!</h1>
+          <p className="text-muted-foreground text-lg italic">Your kingdom of strength awaits your command.</p>
+        </div>
+        <Button asChild className="rounded-full px-8 py-6 text-lg shadow-xl hover:scale-105 transition-transform bg-accent text-accent-foreground hover:bg-accent/90">
           <Link to="/workouts">
-            <Plus className="mr-2 h-4 w-4" /> New Workout
+            <Plus className="mr-2 h-5 w-5" /> Begin New Session
           </Link>
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label} className="overflow-hidden border-none shadow-md bg-white dark:bg-slate-900">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{stat.label}</CardTitle>
-              <stat.icon className={`h-4 w-4 ${stat.color}`} />
+          <Card key={stat.label} className="overflow-hidden border-2 border-accent/20 shadow-lg bg-white dark:bg-slate-900 hover:border-accent transition-colors">
+            <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2">
+              <stat.icon className={`h-6 w-6 ${stat.color}`} />
+              <CardTitle className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{stat.label}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{stat.value}</div>
-              <p className="text-xs text-muted-foreground">+12% from last month</p>
+            <CardContent className="flex flex-col items-center">
+              <div className="text-3xl font-black text-primary">{stat.value}</div>
+              <p className="text-xs text-accent font-medium mt-1">+12% from last month</p>
             </CardContent>
           </Card>
         ))}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card className="border-none shadow-md">
-          <CardHeader>
-            <CardTitle>Recent Workouts</CardTitle>
+      <div className="grid gap-8 md:grid-cols-2">
+        <Card className="border-2 border-accent/20 shadow-xl overflow-hidden">
+          <CardHeader className="bg-primary/5 border-b border-accent/10">
+            <CardTitle className="text-xl font-bold text-primary">Recent Conquests</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 p-6">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <Dumbbell className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Push Day - Chest & Triceps</p>
-                    <p className="text-xs text-muted-foreground">Yesterday • 65 mins</p>
-                  </div>
+              <div key={i} className="flex flex-col items-center p-4 rounded-xl bg-secondary/50 border border-accent/10 hover:bg-secondary transition-colors">
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mb-3 shadow-md">
+                  <Dumbbell className="w-6 h-6" />
                 </div>
-                <Button variant="ghost" size="sm">View</Button>
+                <div className="text-center">
+                  <p className="font-bold text-lg">Push Day - Chest & Triceps</p>
+                  <p className="text-sm text-muted-foreground italic">Yesterday • 65 mins</p>
+                </div>
+                <Button variant="link" className="mt-2 text-accent font-bold">View Details</Button>
               </div>
             ))}
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-md">
-          <CardHeader>
-            <CardTitle>Weekly Goal</CardTitle>
+        <Card className="border-2 border-accent/20 shadow-xl overflow-hidden">
+          <CardHeader className="bg-primary/5 border-b border-accent/10">
+            <CardTitle className="text-xl font-bold text-primary">Weekly Royal Goal</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col items-center justify-center py-6">
-            <div className="relative w-32 h-32 flex items-center justify-center">
+          <CardContent className="flex flex-col items-center justify-center py-10">
+            <div className="relative w-40 h-40 flex items-center justify-center">
               <svg className="w-full h-full transform -rotate-90">
                 <circle
-                  cx="64"
-                  cy="64"
-                  r="58"
+                  cx="80"
+                  cy="80"
+                  r="70"
                   stroke="currentColor"
-                  strokeWidth="8"
+                  strokeWidth="10"
                   fill="transparent"
-                  className="text-slate-100 dark:text-slate-800"
+                  className="text-secondary"
                 />
                 <circle
-                  cx="64"
-                  cy="64"
-                  r="58"
+                  cx="80"
+                  cy="80"
+                  r="70"
                   stroke="currentColor"
-                  strokeWidth="8"
+                  strokeWidth="10"
                   fill="transparent"
-                  strokeDasharray={364.4}
-                  strokeDashoffset={364.4 * (1 - 0.75)}
-                  className="text-primary transition-all duration-1000 ease-out"
+                  strokeDasharray={439.8}
+                  strokeDashoffset={439.8 * (1 - 0.75)}
+                  className="text-accent transition-all duration-1000 ease-out"
+                  strokeLinecap="round"
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-2xl font-bold">3/4</span>
-                <span className="text-[10px] uppercase text-muted-foreground">Workouts</span>
+                <span className="text-4xl font-black text-primary">3/4</span>
+                <span className="text-xs uppercase font-bold text-muted-foreground tracking-tighter">Workouts</span>
               </div>
             </div>
-            <p className="mt-4 text-sm text-center text-muted-foreground">
-              You're almost there! One more session to hit your weekly goal.
+            <p className="mt-6 text-base text-center text-muted-foreground italic max-w-[250px]">
+              "One more session to fulfill your destiny this week."
             </p>
           </CardContent>
         </Card>

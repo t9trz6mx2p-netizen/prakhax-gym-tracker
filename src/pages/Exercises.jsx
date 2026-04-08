@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Search, Info } from "lucide-react";
+import { Search, Info, Dumbbell } from "lucide-react";
 
 const Exercises = () => {
   const [search, setSearch] = useState("");
@@ -24,35 +24,45 @@ const Exercises = () => {
   );
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-3xl font-bold">Exercise Library</h1>
-        <p className="text-muted-foreground">Browse exercises and learn proper form.</p>
+    <div className="space-y-8 animate-in fade-in duration-700 text-center">
+      <div className="flex flex-col items-center space-y-2">
+        <div className="p-3 rounded-full bg-accent/10 text-accent mb-2">
+          <Dumbbell className="w-8 h-8" />
+        </div>
+        <h1 className="text-4xl font-black text-primary">The Royal Armory</h1>
+        <p className="text-muted-foreground italic">Master the techniques of the elite.</p>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
+      <div className="relative max-w-xl mx-auto">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-accent w-5 h-5" />
         <Input 
-          placeholder="Search exercises or muscle groups..." 
-          className="pl-10 h-12 rounded-xl border-none shadow-sm"
+          placeholder="Search the armory..." 
+          className="pl-12 h-14 rounded-full border-2 border-accent/20 focus:border-accent shadow-lg text-lg text-center"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         {filteredExercises.map((ex) => (
-          <Card key={ex.name} className="overflow-hidden border-none shadow-sm hover:shadow-md transition-shadow">
-            <CardContent className="p-4 flex items-center justify-between">
-              <div className="space-y-1">
-                <h3 className="font-bold">{ex.name}</h3>
-                <div className="flex gap-2">
-                  <Badge variant="outline" className="text-[10px] uppercase tracking-wider">{ex.muscle}</Badge>
-                  <Badge variant="secondary" className="text-[10px] uppercase tracking-wider">{ex.category}</Badge>
+          <Card key={ex.name} className="overflow-hidden border-2 border-accent/10 shadow-lg hover:border-accent hover:shadow-2xl transition-all bg-white dark:bg-slate-900">
+            <CardContent className="p-8 flex flex-col items-center space-y-4">
+              <div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center text-primary">
+                <Dumbbell className="w-8 h-8" />
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-black text-2xl text-primary">{ex.name}</h3>
+                <div className="flex justify-center gap-3">
+                  <Badge variant="outline" className="border-accent text-accent font-bold px-3 py-1 uppercase tracking-widest text-[10px]">
+                    {ex.muscle}
+                  </Badge>
+                  <Badge className="bg-primary text-primary-foreground font-bold px-3 py-1 uppercase tracking-widest text-[10px]">
+                    {ex.category}
+                  </Badge>
                 </div>
               </div>
-              <button className="p-2 text-muted-foreground hover:text-primary transition-colors">
-                <Info className="w-5 h-5" />
+              <button className="flex items-center gap-2 text-accent font-bold hover:underline mt-2">
+                <Info className="w-4 h-4" /> Learn Form
               </button>
             </CardContent>
           </Card>

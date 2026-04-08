@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Clock, ChevronRight } from "lucide-react";
+import { Calendar, Clock, ChevronRight, History } from "lucide-react";
 
 const Workouts = () => {
   const workoutHistory = [
@@ -12,33 +12,45 @@ const Workouts = () => {
   ];
 
   return (
-    <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
-      <div>
-        <h1 className="text-3xl font-bold">Workout History</h1>
-        <p className="text-muted-foreground">Review your past sessions and performance.</p>
+    <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-700 text-center">
+      <div className="flex flex-col items-center space-y-2">
+        <div className="p-3 rounded-full bg-primary/10 text-primary mb-2">
+          <History className="w-8 h-8" />
+        </div>
+        <h1 className="text-4xl font-black text-primary">Chronicles of Strength</h1>
+        <p className="text-muted-foreground italic">A record of your glorious achievements.</p>
       </div>
 
-      <div className="space-y-4">
+      <div className="grid gap-6">
         {workoutHistory.map((workout) => (
-          <Card key={workout.id} className="group hover:shadow-lg transition-all cursor-pointer border-none shadow-sm">
+          <Card key={workout.id} className="group hover:shadow-2xl transition-all cursor-pointer border-2 border-accent/10 hover:border-accent bg-white dark:bg-slate-900 overflow-hidden">
             <CardContent className="p-0">
-              <div className="flex items-center p-4">
-                <div className="flex-1 space-y-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-lg">{workout.title}</h3>
-                    <Badge variant="secondary" className="font-normal">{workout.volume}</Badge>
+              <div className="flex flex-col md:flex-row items-center p-6 gap-6">
+                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
+                  <Calendar className="w-8 h-8" />
+                </div>
+                <div className="flex-1 space-y-3">
+                  <div className="flex flex-col items-center md:items-start gap-2">
+                    <h3 className="font-black text-2xl text-primary">{workout.title}</h3>
+                    <Badge className="bg-accent text-accent-foreground font-bold px-4 py-1">
+                      {workout.volume} Total Volume
+                    </Badge>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" /> {workout.date}
+                  <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm font-medium text-muted-foreground">
+                    <span className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-accent" /> {workout.date}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> {workout.duration}
+                    <span className="flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-accent" /> {workout.duration}
                     </span>
-                    <span>{workout.exercises} exercises</span>
+                    <span className="flex items-center gap-2">
+                      <History className="w-4 h-4 text-accent" /> {workout.exercises} Exercises
+                    </span>
                   </div>
                 </div>
-                <ChevronRight className="text-muted-foreground group-hover:text-primary transition-colors" />
+                <div className="hidden md:block">
+                  <ChevronRight className="w-8 h-8 text-accent group-hover:translate-x-2 transition-transform" />
+                </div>
               </div>
             </CardContent>
           </Card>
