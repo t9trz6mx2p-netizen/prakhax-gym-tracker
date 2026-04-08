@@ -2,11 +2,7 @@ import React from "react";
 import Navbar from "./Navbar";
 import { MadeWithDyad } from "./made-with-dyad";
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-const Layout: React.FC<LayoutProps> = ({ children }) => {
+const Layout = ({ children }) => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-20 md:pb-0 md:pt-16">
       <Navbar />

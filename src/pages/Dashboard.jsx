@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, TrendingUp, Calendar, Award, Zap } from "lucide-react";
+import { Plus, TrendingUp, Calendar, Award, Zap, Dumbbell } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Dashboard = () => {
@@ -20,7 +20,7 @@ const Dashboard = () => {
           <p className="text-muted-foreground">Here's your progress for this week.</p>
         </div>
         <Button asChild className="rounded-full shadow-lg hover:scale-105 transition-transform">
-          <Link to="/workouts/new">
+          <Link to="/workouts">
             <Plus className="mr-2 h-4 w-4" /> New Workout
           </Link>
         </Button>
@@ -107,5 +107,4 @@ const Dashboard = () => {
   );
 };
 
-import { Dumbbell } from "lucide-react";
 export default Dashboard;

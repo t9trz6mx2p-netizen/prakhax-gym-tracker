@@ -1,3 +1,4 @@
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Dumbbell, LayoutDashboard, History, BarChart3, User } from "lucide-react";
 import { cn } from "@/lib/utils";
