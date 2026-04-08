@@ -1,6 +1,5 @@
 import React from "react";
 import Navbar from "./Navbar";
-import { MadeWithDyad } from "./made-with-dyad";
 
 const Layout = ({ children }) => {
   return (
@@ -9,9 +8,6 @@ const Layout = ({ children }) => {
       <main className="container mx-auto px-4 py-8 max-w-5xl">
         {children}
       </main>
-      <footer className="hidden md:block py-8 border-t mt-auto">
-        <MadeWithDyad />
-      </footer>
     </div>
   );
 };
